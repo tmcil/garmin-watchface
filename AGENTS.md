@@ -17,3 +17,13 @@ After every configuration change (including changes to resources, layouts, the m
 ```
 
 The `monkeydo.bat` command launches the rebuilt app in the running simulator and remains active while the app is running. If the installed SDK directory changes, use the matching SDK's `bin` directory.
+
+## Visual verification
+
+After every change, verify the rendered output in the simulator before reporting the work as done:
+
+1. Rebuild and load the watch face using the commands above.
+2. Take a screenshot of the vivoactive 6 simulator window using the computer-use tools (the `connect-iq-mcp` server cannot capture the screen on Windows).
+3. Compare the screenshot against the user's request and the relevant `docs/core_topics` guidance (layout, clipping, colours, text, and the analogue hands).
+4. If the output does not meet the request, change the code, then repeat steps 1 to 3 without waiting for user input. Stop when the output meets the request or when a blocker needs the user (for example, a missing permission, a build error that needs a decision, or an ambiguous requirement).
+5. Report the final screenshot result and any remaining differences, and state whether the visual check was completed.

@@ -1,48 +1,124 @@
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.System;
 import Toybox.WatchUi;
 
+// Analogue watch face: a plain black dial filling the screen, with twelve
+// hour markers, white hands and information cards in the card slots.
+// The watch case and bezel are hardware, so they are not drawn here.
 class analogue_plusView extends WatchUi.WatchFace {
+
+    // Inner edge of the four cardinal markers (12, 3, 6, 9), as a percentage of the radius.
+    const CARDINAL_TICK_INNER_PERCENT = 79;
+
+    private var _cards;
 
     function initialize() {
         WatchFace.initialize();
+        _cards = new InfoCardLayout();
+        // The date card sits at 3 o'clock (slot 2).
+        _cards.setCard(new DateInfoCard(2));
     }
 
-    // Load your resources here
+    // The face is drawn directly in onUpdate, so no layout is needed.
     function onLayout(dc as Dc) as Void {
-        setLayout(Rez.Layouts.WatchFace(dc));
     }
 
-    // Called when this View is brought to the foreground. Restore
-    // the state of this View and prepare it to be shown. This includes
-    // loading resources into memory.
     function onShow() as Void {
     }
 
-    // Update the view
     function onUpdate(dc as Dc) as Void {
-        // Get and show the current time
-        var clockTime = System.getClockTime();
-        var timeString = Lang.format("$1$:$2$", [clockTime.hour, clockTime.min.format("%02d")]);
-        var view = View.findDrawableById("TimeLabel") as Text;
-        view.setText(timeString);
+        var width = dc.getWidth();
+        var height = dc.getHeight();
+        var cx = width / 2;
+        var cy = height / 2;
+        // The dial fills the screen: the radius of the visible circle is the reference unit.
+        var radius = (width < height ? width : height) / 2;
 
-        // Call the parent onUpdate function to redraw the layout
-        View.onUpdate(dc);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+
+        drawTicks(dc, cx, cy, radius);
+        _cards.drawAll(dc, cx, cy, radius);
+        drawHands(dc, cx, cy, radius);
     }
 
-    // Called when this View is removed from the screen. Save the
-    // state of this View here. This includes freeing resources from
-    // memory.
+    // Twelve markers: the four cardinal ones are longer and thicker.
+    private function drawTicks(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+        dc.setColor(0x5A5A5A, Graphics.COLOR_BLACK);
+        for (var hour = 0; hour < 12; hour++) {
+            var cardinal = (hour % 3) == 0;
+            var inner = cardinal ? (radius * CARDINAL_TICK_INNER_PERCENT) / 100 : (radius * 87) / 100;
+            var outer = (radius * 95) / 100;
+            dc.setPenWidth(cardinal ? 3 : 2);
+            var angle = (hour.toFloat() / 12.0) * 2.0 * Math.PI - Math.PI / 2.0;
+            var x1 = cx + (Math.cos(angle) * inner).toNumber();
+            var y1 = cy + (Math.sin(angle) * inner).toNumber();
+            var x2 = cx + (Math.cos(angle) * outer).toNumber();
+            var y2 = cy + (Math.sin(angle) * outer).toNumber();
+            dc.drawLine(x1, y1, x2, y2);
+        }
+    }
+
+    private function drawHands(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+        var clockTime = System.getClockTime();
+        var minuteFrac = (clockTime.min + clockTime.sec / 60.0) / 60.0;
+        var hourFrac = ((clockTime.hour % 12) + minuteFrac) / 12.0;
+
+        // Each hand is drawn with a background-coloured outline first, so that
+        // where hands overlap, the one on top stays distinct from the one below.
+        var outlineColour = 0x000000;
+
+        // Hour hand: short and thick.
+        var hourEnd = handEnd(cx, cy, (radius * 40) / 100, hourFrac);
+        drawOutlinedLine(dc, cx, cy, hourEnd, 4, 0xF2EEEE, outlineColour);
+
+        // Minute hand: long and thinner.
+        // The minute tip reaches the inner edge of the cardinal markers.
+        var minuteEnd = handEnd(cx, cy, (radius * CARDINAL_TICK_INNER_PERCENT) / 100, minuteFrac);
+        drawOutlinedLine(dc, cx, cy, minuteEnd, 3, 0xF2EEEE, outlineColour);
+
+        // Second hand: a thin straight line in the tick colour that extends past the centre.
+        var secondFrac = clockTime.sec / 60.0;
+        var secondTip = handEnd(cx, cy, (radius * 85) / 100, secondFrac);
+        var secondTail = handEnd(cx, cy, -(radius * 14) / 100, secondFrac);
+        dc.setColor(0x5A5A5A, Graphics.COLOR_BLACK);
+        dc.setPenWidth(2);
+        dc.drawLine(secondTail[0], secondTail[1], secondTip[0], secondTip[1]);
+
+        // Centre hub with its own outline.
+        dc.setColor(outlineColour, Graphics.COLOR_BLACK);
+        dc.fillCircle(cx, cy, 8);
+        dc.setColor(0xF2EEEE, Graphics.COLOR_BLACK);
+        dc.fillCircle(cx, cy, 5);
+    }
+
+    // Draws a hand as a wider background-coloured line, then the hand itself on top.
+    private function drawOutlinedLine(dc as Dc, x1 as Number, y1 as Number, end as Array<Number>, width as Number, colour as Number, outline as Number) as Void {
+        dc.setColor(outline, Graphics.COLOR_BLACK);
+        dc.setPenWidth(width + 4);
+        dc.drawLine(x1, y1, end[0], end[1]);
+        dc.setColor(colour, Graphics.COLOR_BLACK);
+        dc.setPenWidth(width);
+        dc.drawLine(x1, y1, end[0], end[1]);
+    }
+
+    // Returns the end point of a hand given a fraction of a full turn (0 = 12 o'clock).
+    private function handEnd(cx as Number, cy as Number, length as Number, frac as Float) as Array<Number> {
+        var angle = frac * 2.0 * Math.PI - Math.PI / 2.0;
+        return [
+            cx + (Math.cos(angle) * length).toNumber(),
+            cy + (Math.sin(angle) * length).toNumber()
+        ];
+    }
+
     function onHide() as Void {
     }
 
-    // The user has just looked at their watch. Timers and animations may be started here.
     function onExitSleep() as Void {
     }
 
-    // Terminate any active timers and prepare for slow updates.
     function onEnterSleep() as Void {
     }
 
