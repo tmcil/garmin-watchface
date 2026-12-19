@@ -22,6 +22,14 @@
     <property id="slot6Component" type="number">2</property>
     <property id="slot7Component" type="number">0</property>
 
+    <!-- Smart ticks: 1 = the marker nearest the current minute shows its number, 0 = off. -->
+    <property id="smartTicks" type="number">0</property>
+    <!-- Second hand: 1 = shown, 0 = hidden. -->
+    <property id="secondHand" type="number">1</property>
+
+    <!-- Smart tick size, matching the card sizes: 0 = small, 1 = medium, 2 = large. -->
+    <property id="smartTickSize" type="number">1</property>
+
     <!-- Size per slot: 0 = small, 1 = medium, 2 = large. -->
     <property id="slot0Scale" type="number">1</property>
     <property id="slot1Scale" type="number">1</property>

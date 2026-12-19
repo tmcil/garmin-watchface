@@ -12,6 +12,10 @@ class analogue_plusView extends WatchUi.WatchFace {
     // Inner edge of the four cardinal markers (12, 3, 6, 9), as a percentage of the radius.
     const CARDINAL_TICK_INNER_PERCENT = 79;
 
+    // Smart ticks: the centre of the number, and its font size, as percentages of the radius.
+    // The centre of the smart tick number, as a percentage of the radius.
+    const SMART_TICK_CENTRE_PERCENT = 88;
+
     function initialize() {
         WatchFace.initialize();
     }
@@ -38,15 +42,26 @@ class analogue_plusView extends WatchUi.WatchFace {
         dc.setColor(colours.getBackground(), colours.getBackground());
         dc.clear();
 
-        drawTicks(dc, cx, cy, radius, colours);
+        // With smart ticks on, the marker nearest the current minute is replaced by its number.
+        var minute = System.getClockTime().min;
+        var smartIndex = CardFactory.readNumber("smartTicks", 0) != 0 ? SmartTicks.markerIndex(minute) : -1;
+
+        drawTicks(dc, cx, cy, radius, colours, smartIndex);
         CardFactory.buildLayout(colours).drawAll(dc, cx, cy, radius);
         drawHands(dc, cx, cy, radius, colours);
+        if (smartIndex >= 0) {
+            drawSmartTick(dc, cx, cy, radius, colours, smartIndex, SmartTicks.markerLabel(minute));
+        }
     }
 
-    // Twelve markers: the four cardinal ones are longer and thicker.
-    private function drawTicks(dc as Dc, cx as Number, cy as Number, radius as Number, colours as ColourScheme) as Void {
+    // Twelve markers: the four cardinal ones are longer and thicker. The marker at skipIndex
+    // is left out, because its number is drawn in its place (-1 leaves every marker).
+    private function drawTicks(dc as Dc, cx as Number, cy as Number, radius as Number, colours as ColourScheme, skipIndex as Number) as Void {
         dc.setColor(colours.getSecondary(), Graphics.COLOR_BLACK);
         for (var hour = 0; hour < 12; hour++) {
+            if (hour == skipIndex) {
+                continue;
+            }
             var cardinal = (hour % 3) == 0;
             var inner = cardinal ? (radius * CARDINAL_TICK_INNER_PERCENT) / 100 : (radius * 87) / 100;
             var outer = (radius * 95) / 100;
@@ -58,6 +73,17 @@ class analogue_plusView extends WatchUi.WatchFace {
             var y2 = cy + (Math.sin(angle) * outer).toNumber();
             dc.drawLine(x1, y1, x2, y2);
         }
+    }
+
+    // The number that replaces a marker, centred in the marker band and drawn over the hands
+    // so it stays readable.
+    private function drawSmartTick(dc as Dc, cx as Number, cy as Number, radius as Number, colours as ColourScheme, index as Number, text as String) as Void {
+        var angle = (index.toFloat() / 12.0) * 2.0 * Math.PI - Math.PI / 2.0;
+        var distance = (radius * SMART_TICK_CENTRE_PERCENT) / 100;
+        var x = cx + (Math.cos(angle) * distance).toNumber();
+        var y = cy + (Math.sin(angle) * distance).toNumber();
+        var size = SmartTicks.fontSize(radius, CardFactory.readNumber("smartTickSize", CardFactory.SCALE_MEDIUM));
+        SmartTicks.drawLabel(dc, x, y, size, text, colours.getSecondary());
     }
 
     private function drawHands(dc as Dc, cx as Number, cy as Number, radius as Number, colours as ColourScheme) as Void {
@@ -79,12 +105,15 @@ class analogue_plusView extends WatchUi.WatchFace {
         drawOutlinedLine(dc, cx, cy, minuteEnd, 3, colours.getPrimary(), outlineColour);
 
         // Second hand: a thin straight line in the tick colour that extends past the centre.
-        var secondFrac = clockTime.sec / 60.0;
-        var secondTip = handEnd(cx, cy, (radius * 85) / 100, secondFrac);
-        var secondTail = handEnd(cx, cy, -(radius * 14) / 100, secondFrac);
-        dc.setColor(colours.getSecondary(), Graphics.COLOR_BLACK);
-        dc.setPenWidth(2);
-        dc.drawLine(secondTail[0], secondTail[1], secondTip[0], secondTip[1]);
+        // It is optional, set in the watch face settings.
+        if (CardFactory.readNumber("secondHand", 1) != 0) {
+            var secondFrac = clockTime.sec / 60.0;
+            var secondTip = handEnd(cx, cy, (radius * 85) / 100, secondFrac);
+            var secondTail = handEnd(cx, cy, -(radius * 14) / 100, secondFrac);
+            dc.setColor(colours.getSecondary(), Graphics.COLOR_BLACK);
+            dc.setPenWidth(2);
+            dc.drawLine(secondTail[0], secondTail[1], secondTip[0], secondTip[1]);
+        }
 
         // Centre hub with its own outline.
         dc.setColor(outlineColour, Graphics.COLOR_BLACK);

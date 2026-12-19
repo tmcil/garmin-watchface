@@ -1,7 +1,28 @@
 <settings>
+    <setting propertyKey="@Properties.secondHand" title="@Strings.SecondHandTitle">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.OnLabel</listEntry>
+            <listEntry value="0">@Strings.OffLabel</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.cardDistancePercent" title="@Strings.DistanceTitle">
         <settingConfig type="numeric" min="20" max="70"/>
     </setting>
+    <group id="smartTickOptions" title="@Strings.SmartTicksGroupTitle">
+        <setting propertyKey="@Properties.smartTicks" title="@Strings.SmartTicksTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.smartTickSize" title="@Strings.SmartTickSizeTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
     <group id="colours" title="@Strings.ColoursTitle">
         <setting propertyKey="@Properties.colour" title="@Strings.ColourTitle">
             <settingConfig type="list">
