@@ -8,4 +8,16 @@
     <bitmap id="Battery4Icon" filename="battery_android_4.svg" dithering="none" packingFormat="png" />
     <bitmap id="Battery5Icon" filename="battery_android_5.svg" dithering="none" packingFormat="png" />
     <bitmap id="BatteryFullIcon" filename="battery_android_full.svg" dithering="none" packingFormat="png" />
+    <bitmap id="CaloriesIcon" filename="local_fire_department.svg" dithering="none" packingFormat="png" />
+    <bitmap id="DistanceIcon" filename="straighten.svg" dithering="none" packingFormat="png" />
+    <bitmap id="FloorsIcon" filename="stairs_2.svg" dithering="none" packingFormat="png" />
+    <bitmap id="ActiveMinutesIcon" filename="person.svg" dithering="none" packingFormat="png" />
+    <bitmap id="StressIcon" filename="neurology.svg" dithering="none" packingFormat="png" />
+    <bitmap id="RespirationIcon" filename="water_drop.svg" dithering="none" packingFormat="png" />
+    <bitmap id="RecoveryIcon" filename="ecg.svg" dithering="none" packingFormat="png" />
+    <bitmap id="HeartRateIcon" filename="cardiology.svg" dithering="none" packingFormat="png" />
+    <bitmap id="HeartRateAlertIcon" filename="pulse_alert.svg" dithering="none" packingFormat="png" />
+    <bitmap id="BodyBatteryIcon" filename="self_improvement.svg" dithering="none" packingFormat="png" />
+    <bitmap id="TemperatureIcon" filename="thermometer.svg" dithering="none" packingFormat="png" />
+    <bitmap id="Spo2Icon" filename="spo2.svg" dithering="none" packingFormat="png" />
 </drawables>

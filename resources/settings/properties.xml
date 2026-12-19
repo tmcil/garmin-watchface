@@ -41,4 +41,23 @@
     <property id="slot5Background" type="number">1</property>
     <property id="slot6Background" type="number">1</property>
     <property id="slot7Background" type="number">1</property>
+
+    <!-- Threshold filter per slot: 0 = always show, 1 = show only when above the threshold, 2 = show only
+         when below it. Works for battery, heart rate, body battery, stress, SpO2 and respiration. -->
+    <property id="slot0Filter" type="number">0</property>
+    <property id="slot0Threshold" type="number">50</property>
+    <property id="slot1Filter" type="number">0</property>
+    <property id="slot1Threshold" type="number">50</property>
+    <property id="slot2Filter" type="number">0</property>
+    <property id="slot2Threshold" type="number">50</property>
+    <property id="slot3Filter" type="number">0</property>
+    <property id="slot3Threshold" type="number">50</property>
+    <property id="slot4Filter" type="number">0</property>
+    <property id="slot4Threshold" type="number">50</property>
+    <property id="slot5Filter" type="number">0</property>
+    <property id="slot5Threshold" type="number">50</property>
+    <property id="slot6Filter" type="number">0</property>
+    <property id="slot6Threshold" type="number">50</property>
+    <property id="slot7Filter" type="number">0</property>
+    <property id="slot7Threshold" type="number">50</property>
 </properties>

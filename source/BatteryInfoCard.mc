@@ -25,6 +25,16 @@ class BatteryInfoCard extends InfoCard {
         return true;
     }
 
+    function supportsFilter() as Boolean {
+        return true;
+    }
+
+    // The charge as a whole percentage, or null when the device does not report it.
+    function numericValue() {
+        var percent = System.getSystemStats().battery;
+        return percent == null ? null : Math.round(percent).toNumber();
+    }
+
     // Draws the Material battery icon for the current level (see assets/material-icons).
     function drawIcon(dc as Dc, x as Number, y as Number, size as Number) as Void {
         var iconId = BatteryInfoCard.iconIdFor(System.getSystemStats().battery);

@@ -157,7 +157,7 @@ function testNoneComponentCreatesNoCard(logger as Logger) as Boolean {
 
 (:test)
 function testUnknownComponentCreatesNoCard(logger as Logger) as Boolean {
-    return CardFactory.create(9, 2, CardFactory.SCALE_MEDIUM) == null;
+    return CardFactory.create(16, 2, CardFactory.SCALE_MEDIUM) == null;
 }
 
 (:test)
@@ -199,4 +199,64 @@ function testColourDefaultsMatchFirstVersion(logger as Logger) as Boolean {
     var scheme = ColourScheme.defaults();
     logger.debug("defaults: " + scheme.getPrimary() + " " + scheme.getSecondary() + " " + scheme.getBackground());
     return scheme.getPrimary() == 0xF2F2F2 && scheme.getSecondary() == 0x595959 && scheme.getBackground() == 0x000000;
+}
+
+(:test)
+function testMetricCountShowsPlaceholderWhenUnknown(logger as Logger) as Boolean {
+    return MetricInfoCard.formatCount(null).equals("--") && MetricInfoCard.formatCount(320).equals("320");
+}
+
+(:test)
+function testMetricCountUsesThousandsFromOneThousand(logger as Logger) as Boolean {
+    return MetricInfoCard.formatCount(999).equals("999")
+        && MetricInfoCard.formatCount(1000).equals("1K")
+        && MetricInfoCard.formatCount(2350).equals("2.4K")
+        && MetricInfoCard.formatCount(12000).equals("12K");
+}
+
+(:test)
+function testMetricDistanceRoundsToTenthOfKilometre(logger as Logger) as Boolean {
+    return MetricInfoCard.formatDistance(320000).equals("3.2")
+        && MetricInfoCard.formatDistance(0).equals("0.0")
+        && MetricInfoCard.formatDistance(1254999).equals("12.5")
+        && MetricInfoCard.formatDistance(null).equals("--");
+}
+
+(:test)
+function testMetricHoursAndDegrees(logger as Logger) as Boolean {
+    return MetricInfoCard.formatHours(12).equals("12h")
+        && MetricInfoCard.formatHours(null).equals("--")
+        && MetricInfoCard.formatDegrees(21.4).equals("21°")
+        && MetricInfoCard.formatDegrees(null).equals("--");
+}
+
+(:test)
+function testHeartRateUsesAlertIconOutsideLimits(logger as Logger) as Boolean {
+    return MetricInfoCard.iconIdFor(CardFactory.COMPONENT_HEART_RATE, true) == Rez.Drawables.HeartRateAlertIcon
+        && MetricInfoCard.iconIdFor(CardFactory.COMPONENT_HEART_RATE, false) == Rez.Drawables.HeartRateIcon
+        && MetricInfoCard.iconIdFor(CardFactory.COMPONENT_FLOORS_DESCENDED, false) == Rez.Drawables.FloorsIcon;
+}
+
+(:test)
+function testFilterAlwaysPasses(logger as Logger) as Boolean {
+    return CardFilter.passes(CardFilter.MODE_ALWAYS, 50, null) && CardFilter.passes(CardFilter.MODE_ALWAYS, 50, 10);
+}
+
+(:test)
+function testFilterAboveIsStrict(logger as Logger) as Boolean {
+    return CardFilter.passes(CardFilter.MODE_ABOVE, 50, 51)
+        && !CardFilter.passes(CardFilter.MODE_ABOVE, 50, 50)
+        && !CardFilter.passes(CardFilter.MODE_ABOVE, 50, 49);
+}
+
+(:test)
+function testFilterBelowIsStrict(logger as Logger) as Boolean {
+    return CardFilter.passes(CardFilter.MODE_BELOW, 50, 49)
+        && !CardFilter.passes(CardFilter.MODE_BELOW, 50, 50)
+        && !CardFilter.passes(CardFilter.MODE_BELOW, 50, 51);
+}
+
+(:test)
+function testFilterHidesUnknownValue(logger as Logger) as Boolean {
+    return !CardFilter.passes(CardFilter.MODE_ABOVE, 50, null) && !CardFilter.passes(CardFilter.MODE_BELOW, 50, null);
 }

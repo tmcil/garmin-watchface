@@ -38,9 +38,26 @@
     <string id="DateLabel">Day and date</string>
     <string id="StepsLabel">Steps</string>
     <string id="BatteryLabel">Battery</string>
+    <string id="CaloriesLabel">Calories</string>
+    <string id="DistanceLabel">Distance</string>
+    <string id="FloorsClimbedLabel">Floors climbed</string>
+    <string id="FloorsDescendedLabel">Floors descended</string>
+    <string id="ActiveMinutesLabel">Active minutes</string>
+    <string id="StressLabel">Stress score</string>
+    <string id="RespirationLabel">Respiration rate</string>
+    <string id="RecoveryLabel">Time to recovery</string>
+    <string id="HeartRateLabel">Heart rate</string>
+    <string id="BodyBatteryLabel">Body battery</string>
+    <string id="TemperatureLabel">Temperature</string>
+    <string id="Spo2Label">SpO2</string>
 
     <string id="OnLabel">On</string>
     <string id="OffLabel">Off</string>
+    <string id="FilterTitle">Show when</string>
+    <string id="ThresholdTitle">Threshold</string>
+    <string id="FilterAlwaysLabel">Always</string>
+    <string id="FilterAboveLabel">Above threshold</string>
+    <string id="FilterBelowLabel">Below threshold</string>
 
     <string id="SmallLabel">Small</string>
     <string id="MediumLabel">Medium</string>

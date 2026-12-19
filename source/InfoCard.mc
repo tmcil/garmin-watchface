@@ -15,7 +15,7 @@ class InfoCardException extends Lang.Exception {
 // The text is never cut short: if it does not fit at the normal size, the font is made smaller.
 class InfoCard {
 
-    const WIDTH_PERCENT = 54;
+    const WIDTH_PERCENT = 70;
     const HEIGHT_PERCENT = 22;
     // Space kept clear between the content and each end of the capsule, as a percentage of the
     // card height. The capsule is no wider than WIDTH_PERCENT, and otherwise fits its content.
@@ -47,6 +47,9 @@ class InfoCard {
     private var _hasBackground as Boolean = true;
     // Distance of the card centre from the watch centre, as a percentage of the radius.
     private var _distancePercent as Number = CardSlots.DEFAULT_DISTANCE_PERCENT;
+    // Threshold filter (see CardFilter). The card is shown only when its value passes.
+    private var _filterMode as Number = CardFilter.MODE_ALWAYS;
+    private var _filterThreshold as Number = 0;
 
     function initialize(slot as Number) {
         if (!CardSlots.isValid(slot)) {
@@ -65,6 +68,30 @@ class InfoCard {
 
     function setColours(colours as ColourScheme) as Void {
         _colours = colours;
+    }
+
+    function setFilter(mode as Number, threshold as Number) as Void {
+        _filterMode = mode;
+        _filterThreshold = threshold;
+    }
+
+    // The card's numeric value, for threshold filters. Cards that have no numeric value keep the
+    // default (null) and do not support filters.
+    function numericValue() {
+        return null;
+    }
+
+    // Whether this card supports threshold filters. Cards without a numeric value ignore them.
+    function supportsFilter() as Boolean {
+        return false;
+    }
+
+    // Whether the card is shown: always, unless a threshold filter is set and not met.
+    function isVisible() as Boolean {
+        if (_filterMode == CardFilter.MODE_ALWAYS || !supportsFilter()) {
+            return true;
+        }
+        return CardFilter.passes(_filterMode, _filterThreshold, numericValue());
     }
 
     function hasBackground() as Boolean {
@@ -107,6 +134,9 @@ class InfoCard {
     }
 
     function draw(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+        if (!isVisible()) {
+            return;
+        }
         var centre = CardSlots.centreAt(_slot, cx, cy, radius, _distancePercent);
         var maxWidth = (radius * WIDTH_PERCENT * _scalePercent) / 10000;
         var height = (radius * HEIGHT_PERCENT * _scalePercent) / 10000;

@@ -10,6 +10,19 @@ module CardFactory {
     const COMPONENT_DATE = 1;
     const COMPONENT_STEPS = 2;
     const COMPONENT_BATTERY = 3;
+    // Health and activity metrics, shown by MetricInfoCard.
+    const COMPONENT_CALORIES = 4;
+    const COMPONENT_DISTANCE = 5;
+    const COMPONENT_FLOORS_CLIMBED = 6;
+    const COMPONENT_FLOORS_DESCENDED = 7;
+    const COMPONENT_ACTIVE_MINUTES = 8;
+    const COMPONENT_STRESS = 9;
+    const COMPONENT_RESPIRATION = 10;
+    const COMPONENT_TIME_TO_RECOVERY = 11;
+    const COMPONENT_HEART_RATE = 12;
+    const COMPONENT_BODY_BATTERY = 13;
+    const COMPONENT_TEMPERATURE = 14;
+    const COMPONENT_SPO2 = 15;
 
     const SCALE_SMALL = 0;
     const SCALE_MEDIUM = 1;
@@ -34,6 +47,8 @@ module CardFactory {
             card = new StepsInfoCard(slot);
         } else if (component == COMPONENT_BATTERY) {
             card = new BatteryInfoCard(slot);
+        } else if (component >= COMPONENT_CALORIES && component <= COMPONENT_SPO2) {
+            card = new MetricInfoCard(slot, component);
         }
         if (card != null) {
             card.setScale(scalePercentFor(scale));
@@ -59,6 +74,7 @@ module CardFactory {
                 card.setDistance(distance);
                 card.setBackground(readNumber("slot" + slot + "Background", 1) != 0);
                 card.setColours(colours);
+                card.setFilter(readNumber("slot" + slot + "Filter", CardFilter.MODE_ALWAYS), readNumber("slot" + slot + "Threshold", 0));
                 layout.setCard(card);
             }
         }

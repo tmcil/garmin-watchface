@@ -36,6 +36,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot0Scale" title="@Strings.ScaleTitle">
@@ -51,6 +63,16 @@
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
         </setting>
+        <setting propertyKey="@Properties.slot0Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot0Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
+        </setting>
     </group>
     <group id="slot1" title="@Strings.Slot1Title">
         <setting propertyKey="@Properties.slot1Component" title="@Strings.ComponentTitle">
@@ -59,6 +81,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot1Scale" title="@Strings.ScaleTitle">
@@ -74,6 +108,16 @@
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
         </setting>
+        <setting propertyKey="@Properties.slot1Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot1Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
+        </setting>
     </group>
     <group id="slot2" title="@Strings.Slot2Title">
         <setting propertyKey="@Properties.slot2Component" title="@Strings.ComponentTitle">
@@ -82,6 +126,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot2Scale" title="@Strings.ScaleTitle">
@@ -97,6 +153,16 @@
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
         </setting>
+        <setting propertyKey="@Properties.slot2Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot2Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
+        </setting>
     </group>
     <group id="slot3" title="@Strings.Slot3Title">
         <setting propertyKey="@Properties.slot3Component" title="@Strings.ComponentTitle">
@@ -105,6 +171,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot3Scale" title="@Strings.ScaleTitle">
@@ -120,6 +198,16 @@
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
         </setting>
+        <setting propertyKey="@Properties.slot3Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot3Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
+        </setting>
     </group>
     <group id="slot4" title="@Strings.Slot4Title">
         <setting propertyKey="@Properties.slot4Component" title="@Strings.ComponentTitle">
@@ -128,6 +216,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot4Scale" title="@Strings.ScaleTitle">
@@ -143,6 +243,16 @@
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
         </setting>
+        <setting propertyKey="@Properties.slot4Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot4Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
+        </setting>
     </group>
     <group id="slot5" title="@Strings.Slot5Title">
         <setting propertyKey="@Properties.slot5Component" title="@Strings.ComponentTitle">
@@ -151,6 +261,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot5Scale" title="@Strings.ScaleTitle">
@@ -166,6 +288,16 @@
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
         </setting>
+        <setting propertyKey="@Properties.slot5Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot5Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
+        </setting>
     </group>
     <group id="slot6" title="@Strings.Slot6Title">
         <setting propertyKey="@Properties.slot6Component" title="@Strings.ComponentTitle">
@@ -174,6 +306,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot6Scale" title="@Strings.ScaleTitle">
@@ -189,6 +333,16 @@
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
         </setting>
+        <setting propertyKey="@Properties.slot6Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot6Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
+        </setting>
     </group>
     <group id="slot7" title="@Strings.Slot7Title">
         <setting propertyKey="@Properties.slot7Component" title="@Strings.ComponentTitle">
@@ -197,6 +351,18 @@
                 <listEntry value="1">@Strings.DateLabel</listEntry>
                 <listEntry value="2">@Strings.StepsLabel</listEntry>
                 <listEntry value="3">@Strings.BatteryLabel</listEntry>
+                <listEntry value="4">@Strings.CaloriesLabel</listEntry>
+                <listEntry value="5">@Strings.DistanceLabel</listEntry>
+                <listEntry value="6">@Strings.FloorsClimbedLabel</listEntry>
+                <listEntry value="7">@Strings.FloorsDescendedLabel</listEntry>
+                <listEntry value="8">@Strings.ActiveMinutesLabel</listEntry>
+                <listEntry value="9">@Strings.StressLabel</listEntry>
+                <listEntry value="10">@Strings.RespirationLabel</listEntry>
+                <listEntry value="11">@Strings.RecoveryLabel</listEntry>
+                <listEntry value="12">@Strings.HeartRateLabel</listEntry>
+                <listEntry value="13">@Strings.BodyBatteryLabel</listEntry>
+                <listEntry value="14">@Strings.TemperatureLabel</listEntry>
+                <listEntry value="15">@Strings.Spo2Label</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.slot7Scale" title="@Strings.ScaleTitle">
@@ -211,6 +377,16 @@
                 <listEntry value="1">@Strings.OnLabel</listEntry>
                 <listEntry value="0">@Strings.OffLabel</listEntry>
             </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot7Filter" title="@Strings.FilterTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.FilterAlwaysLabel</listEntry>
+                <listEntry value="1">@Strings.FilterAboveLabel</listEntry>
+                <listEntry value="2">@Strings.FilterBelowLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot7Threshold" title="@Strings.ThresholdTitle">
+            <settingConfig type="numeric" min="0" max="200"/>
         </setting>
     </group>
 </settings>
