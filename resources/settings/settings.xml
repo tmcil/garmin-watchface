@@ -1,0 +1,189 @@
+<settings>
+    <setting propertyKey="@Properties.cardDistancePercent" title="@Strings.DistanceTitle">
+        <settingConfig type="numeric" min="20" max="70"/>
+    </setting>
+    <group id="slot0" title="@Strings.Slot0Title">
+        <setting propertyKey="@Properties.slot0Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot0Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot0Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="slot1" title="@Strings.Slot1Title">
+        <setting propertyKey="@Properties.slot1Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot1Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot1Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="slot2" title="@Strings.Slot2Title">
+        <setting propertyKey="@Properties.slot2Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot2Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot2Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="slot3" title="@Strings.Slot3Title">
+        <setting propertyKey="@Properties.slot3Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot3Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot3Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="slot4" title="@Strings.Slot4Title">
+        <setting propertyKey="@Properties.slot4Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot4Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot4Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="slot5" title="@Strings.Slot5Title">
+        <setting propertyKey="@Properties.slot5Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot5Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot5Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="slot6" title="@Strings.Slot6Title">
+        <setting propertyKey="@Properties.slot6Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot6Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot6Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+    <group id="slot7" title="@Strings.Slot7Title">
+        <setting propertyKey="@Properties.slot7Component" title="@Strings.ComponentTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.NoneLabel</listEntry>
+                <listEntry value="1">@Strings.DateLabel</listEntry>
+                <listEntry value="2">@Strings.StepsLabel</listEntry>
+                <listEntry value="3">@Strings.BatteryLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot7Scale" title="@Strings.ScaleTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SmallLabel</listEntry>
+                <listEntry value="1">@Strings.MediumLabel</listEntry>
+                <listEntry value="2">@Strings.LargeLabel</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.slot7Background" title="@Strings.BackgroundTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.OnLabel</listEntry>
+                <listEntry value="0">@Strings.OffLabel</listEntry>
+            </settingConfig>
+        </setting>
+    </group>
+</settings>

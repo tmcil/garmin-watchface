@@ -1,0 +1,34 @@
+<properties>
+    <!-- Distance of the cards from the centre, as a percentage of the dial radius. -->
+    <property id="cardDistancePercent" type="number">50</property>
+
+    <!-- Component per slot: 0 = none, 1 = day and date, 2 = steps, 3 = battery. -->
+    <property id="slot0Component" type="number">0</property>
+    <property id="slot1Component" type="number">0</property>
+    <property id="slot2Component" type="number">1</property>
+    <property id="slot3Component" type="number">0</property>
+    <property id="slot4Component" type="number">3</property>
+    <property id="slot5Component" type="number">0</property>
+    <property id="slot6Component" type="number">2</property>
+    <property id="slot7Component" type="number">0</property>
+
+    <!-- Size per slot: 0 = small, 1 = medium, 2 = large. -->
+    <property id="slot0Scale" type="number">1</property>
+    <property id="slot1Scale" type="number">1</property>
+    <property id="slot2Scale" type="number">1</property>
+    <property id="slot3Scale" type="number">1</property>
+    <property id="slot4Scale" type="number">1</property>
+    <property id="slot5Scale" type="number">1</property>
+    <property id="slot6Scale" type="number">1</property>
+    <property id="slot7Scale" type="number">1</property>
+
+    <!-- Whether each slot has its own background: true = card colour, false = same as the face. -->
+    <property id="slot0Background" type="number">1</property>
+    <property id="slot1Background" type="number">1</property>
+    <property id="slot2Background" type="number">1</property>
+    <property id="slot3Background" type="number">1</property>
+    <property id="slot4Background" type="number">1</property>
+    <property id="slot5Background" type="number">1</property>
+    <property id="slot6Background" type="number">1</property>
+    <property id="slot7Background" type="number">1</property>
+</properties>

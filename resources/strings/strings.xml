@@ -1,3 +1,30 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <string id="AppName">analogue_plus</string>
+
+    <string id="Slot0Title">Slot 1 (12 o'clock)</string>
+    <string id="Slot1Title">Slot 2 (1:30)</string>
+    <string id="Slot2Title">Slot 3 (3 o'clock)</string>
+    <string id="Slot3Title">Slot 4 (4:30)</string>
+    <string id="Slot4Title">Slot 5 (6 o'clock)</string>
+    <string id="Slot5Title">Slot 6 (7:30)</string>
+    <string id="Slot6Title">Slot 7 (9 o'clock)</string>
+    <string id="Slot7Title">Slot 8 (10:30)</string>
+
+    <string id="DistanceTitle">Distance from centre (%)</string>
+
+    <string id="ComponentTitle">Card</string>
+    <string id="ScaleTitle">Size</string>
+    <string id="BackgroundTitle">Background</string>
+
+    <string id="NoneLabel">None</string>
+    <string id="DateLabel">Day and date</string>
+    <string id="StepsLabel">Steps</string>
+    <string id="BatteryLabel">Battery</string>
+
+    <string id="OnLabel">On</string>
+    <string id="OffLabel">Off</string>
+
+    <string id="SmallLabel">Small</string>
+    <string id="MediumLabel">Medium</string>
+    <string id="LargeLabel">Large</string>
 </strings>

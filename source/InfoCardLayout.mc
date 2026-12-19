@@ -4,7 +4,7 @@ import Toybox.Lang;
 // Holds at most one card per slot and draws every card that is set.
 class InfoCardLayout {
 
-    private var _cards;
+    private var _cards as Array<InfoCard?>;
 
     function initialize() {
         _cards = new [CardSlots.SLOT_COUNT];

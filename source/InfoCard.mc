@@ -8,19 +8,48 @@ class InfoCardException extends Lang.Exception {
     }
 }
 
-// A card is a filled capsule with one line of centred text, placed in one of the eight slots.
-// Subclasses override getText() to supply the text. Every size is a percentage of the dial
-// radius, so cards scale with any screen size.
+// A card is a filled capsule holding one line of text, optionally followed by an icon, placed
+// in one of the eight slots. Subclasses override getText() for the text and, when they want an
+// icon, hasIcon() and drawIcon(). Every size is a percentage of the card height (which is itself
+// a percentage of the dial radius), so the text and icon scale with the card's size setting.
+// The text is never cut short: if it does not fit at the normal size, the font is made smaller.
 class InfoCard {
 
     const WIDTH_PERCENT = 54;
     const HEIGHT_PERCENT = 22;
-    // Space kept clear on each side of the text, as a percentage of the capsule width.
-    const TEXT_PADDING_PERCENT = 12;
+    // Space kept clear between the content and each end of the capsule, as a percentage of the
+    // card height. The capsule is no wider than WIDTH_PERCENT, and otherwise fits its content.
+    const PADDING_PERCENT = 20;
+    // Margin changes, as percentages of the dial radius (about 1% is 2 px on the 390 px vivoactive 6).
+    // The vertical margin above and below the text is reduced by this much on each side.
+    const VERTICAL_MARGIN_REDUCTION_PERCENT = 1;
+    // The side margin, left and right of the text, is increased by this much on each side.
+    const SIDE_MARGIN_INCREASE_PERCENT = 2;
+    // Text height (font size) as a percentage of the card height, when the text fits at that size.
+    const TEXT_SIZE_PERCENT = 50;
+    // Icon square as a percentage of the card height.
+    const ICON_PERCENT = 70;
+    // Gap between text and icon as a percentage of the card height.
+    const GAP_PERCENT = 12;
+    // Scalable face names from the vivoactive 6 device reference, tried in order.
+    const FONT_FACES = ["RobotoRegular", "Roboto-Regular"];
+    // Built-in fonts, largest first. Used only if the device has no scalable font.
+    const BUILT_IN_FONTS = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
+    // Text may use this much of the card height.
+    const TEXT_HEIGHT_PERCENT = 90;
     const BACKGROUND_COLOUR = 0x2E302E;
+    // The face background. A card without its own background is filled with this colour, so it
+    // blends into the face.
+    const FACE_BACKGROUND_COLOUR = 0x000000;
     const TEXT_COLOUR = 0xE6E6E6;
 
     private var _slot as Number;
+    // Card size as a percentage of the default size.
+    private var _scalePercent as Number = 100;
+    // Whether the card has its own background. When false it blends into the face.
+    private var _hasBackground as Boolean = true;
+    // Distance of the card centre from the watch centre, as a percentage of the radius.
+    private var _distancePercent as Number = CardSlots.DEFAULT_DISTANCE_PERCENT;
 
     function initialize(slot as Number) {
         if (!CardSlots.isValid(slot)) {
@@ -33,65 +62,132 @@ class InfoCard {
         return _slot;
     }
 
+    function setBackground(show as Boolean) as Void {
+        _hasBackground = show;
+    }
+
+    function hasBackground() as Boolean {
+        return _hasBackground;
+    }
+
+    function setScale(percent as Number) as Void {
+        _scalePercent = percent;
+    }
+
+    function setDistance(percent as Number) as Void {
+        _distancePercent = percent;
+    }
+
     function getText() as String {
         return "";
     }
 
+    // Whether drawIcon() draws anything after the text.
+    function hasIcon() as Boolean {
+        return false;
+    }
+
+    // Draws the icon in a square whose top-left corner is (x, y) and whose side is size.
+    function drawIcon(dc as Dc, x as Number, y as Number, size as Number) as Void {
+    }
+
+    // Draws an SVG icon scaled to fill the square. The icon is drawn at its own size and then
+    // scaled, so it stays in proportion whatever size the card is.
+    function drawIconBitmap(dc as Dc, bitmap, x as Number, y as Number, size as Number) as Void {
+        var bitmapWidth = bitmap.getWidth();
+        if (bitmapWidth < 1) {
+            return;
+        }
+        var scale = size.toFloat() / bitmapWidth.toFloat();
+        var transform = new Graphics.AffineTransform();
+        transform.scale(scale, scale);
+        dc.drawBitmap2(x, y, bitmap, {:transform => transform});
+    }
+
     function draw(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
-        var centre = CardSlots.centreFor(_slot, cx, cy, radius);
-        var width = (radius * WIDTH_PERCENT) / 100;
-        var height = (radius * HEIGHT_PERCENT) / 100;
-        var textWidth = width - (width * 2 * TEXT_PADDING_PERCENT) / 100;
+        var centre = CardSlots.centreAt(_slot, cx, cy, radius, _distancePercent);
+        var maxWidth = (radius * WIDTH_PERCENT * _scalePercent) / 10000;
+        var height = (radius * HEIGHT_PERCENT * _scalePercent) / 10000;
+        var showIcon = hasIcon();
+        var text = getText();
+        var iconSize = (height * ICON_PERCENT) / 100;
+        // A gap only separates the icon from text, so an icon-only card has no gap.
+        var gap = (showIcon && text.length() > 0) ? (height * GAP_PERCENT) / 100 : 0;
+        var iconSpace = showIcon ? iconSize + gap : 0;
+        var padding = (height * PADDING_PERCENT) / 100 + (radius * SIDE_MARGIN_INCREASE_PERCENT * _scalePercent) / 10000;
+        var verticalReduction = (radius * VERTICAL_MARGIN_REDUCTION_PERCENT * _scalePercent) / 10000;
+        var capsuleHeight = height - 2 * verticalReduction;
 
-        var fitted = InfoCard.fitText(dc, getText(), textWidth, height);
+        var maxTextWidth = maxWidth - 2 * padding - iconSpace;
+        var font = fittedFont(dc, text, height, maxTextWidth);
+        var textWidth = dc.getTextDimensions(text, font)[0];
+        var contentWidth = textWidth + iconSpace;
 
-        dc.setColor(BACKGROUND_COLOUR, Graphics.COLOR_BLACK);
-        dc.fillRoundedRectangle(centre[0] - width / 2, centre[1] - height / 2, width, height, height / 2);
+        // The capsule hugs its content, with the padding on each side, up to the maximum width.
+        var width = contentWidth + 2 * padding;
+        if (width > maxWidth) {
+            width = maxWidth;
+        }
+        var left = centre[0] - contentWidth / 2;
+
+        var fill = _hasBackground ? BACKGROUND_COLOUR : FACE_BACKGROUND_COLOUR;
+        dc.setColor(fill, Graphics.COLOR_BLACK);
+        dc.fillRoundedRectangle(centre[0] - width / 2, centre[1] - capsuleHeight / 2, width, capsuleHeight, capsuleHeight / 2);
+
         dc.setColor(TEXT_COLOUR, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centre[0], centre[1], fitted[0], fitted[1], Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(left, centre[1], font, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        if (showIcon) {
+            drawIcon(dc, left + textWidth + gap, centre[1] - iconSize / 2, iconSize);
+        }
     }
 
-    // Font sizes to try, largest first.
-    static function fontCandidates() as Array {
-        return [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
+    // The font for the text, so that it fits both the width and the height of the text area.
+    // With a scalable font, the size starts at the normal size for this card height and only
+    // goes down when needed, so every card keeps the same proportions and no text is cut short.
+    function fittedFont(dc as Dc, text as String, cardHeight as Number, maxWidth as Number) {
+        var maxHeight = (cardHeight * TEXT_HEIGHT_PERCENT) / 100;
+        var size = (cardHeight * TEXT_SIZE_PERCENT) / 100;
+        if (size < 1) {
+            size = 1;
+        }
+        var font = vectorFont(size);
+        if (font == null) {
+            return builtInFontThatFits(dc, text, maxWidth, maxHeight);
+        }
+        while (size > 1 && !fitsInside(dc, text, font, maxWidth, maxHeight)) {
+            size = size - 1 - size / 10;
+            if (size < 1) {
+                size = 1;
+            }
+            font = vectorFont(size);
+        }
+        return font;
     }
 
-    // Returns [font, text]. Uses the largest font that fits the whole text. If none fits,
-    // uses the smallest font and shortens the text with "..." until it fits.
-    static function fitText(dc as Dc, text as String, maxWidth as Number, maxHeight as Number) as Array {
-        var fonts = fontCandidates();
-        for (var i = 0; i < fonts.size(); i++) {
-            if (fits(dc, text, fonts[i], maxWidth, maxHeight)) {
-                return [fonts[i], text];
+    function fitsInside(dc as Dc, text as String, font, maxWidth as Number, maxHeight as Number) as Boolean {
+        var dimensions = dc.getTextDimensions(text, font);
+        return dimensions[0] <= maxWidth && dimensions[1] <= maxHeight;
+    }
+
+    function builtInFontThatFits(dc as Dc, text as String, maxWidth as Number, maxHeight as Number) {
+        for (var i = 0; i < BUILT_IN_FONTS.size(); i++) {
+            if (fitsInside(dc, text, BUILT_IN_FONTS[i], maxWidth, maxHeight)) {
+                return BUILT_IN_FONTS[i];
             }
         }
-
-        var font = fonts[fonts.size() - 1];
-        var keep = text.length();
-        var shortened = text;
-        while (shortened.length() > 0 && !fits(dc, shortened, font, maxWidth, maxHeight)) {
-            keep--;
-            shortened = ellipsise(text, keep);
-        }
-        return [font, shortened];
+        return Graphics.FONT_XTINY;
     }
 
-    static function fits(dc as Dc, text as String, font, maxWidth as Number, maxHeight as Number) as Boolean {
-        var size = dc.getTextDimensions(text, font);
-        return size[0] <= maxWidth && size[1] <= maxHeight;
-    }
-
-    // Shortens text to at most maxChars characters, ending in "..." when it is cut.
-    static function ellipsise(text as String, maxChars as Number) as String {
-        if (text.length() <= maxChars) {
-            return text;
+    // A scalable font of the given size in pixels, or null if the device has none.
+    function vectorFont(size as Number) {
+        try {
+            var font = Graphics.getVectorFont({:face => FONT_FACES, :size => size});
+            if (font != null) {
+                return font;
+            }
+        } catch (e) {
+            // No scalable font matches; the caller uses a built-in font instead.
         }
-        if (maxChars <= 0) {
-            return "";
-        }
-        if (maxChars <= 3) {
-            return "...".substring(0, maxChars);
-        }
-        return text.substring(0, maxChars - 3) + "...";
+        return null;
     }
 }

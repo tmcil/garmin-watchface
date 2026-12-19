@@ -16,6 +16,11 @@ class analogue_plusApp extends Application.AppBase {
     function onStop(state as Dictionary?) as Void {
     }
 
+    // Called when the user changes a setting on the phone; redraw with the new cards.
+    function onSettingsChanged() as Void {
+        WatchUi.requestUpdate();
+    }
+
     // Return the initial view of your application here
     function getInitialView() as [Views] or [Views, InputDelegates] {
         return [ new analogue_plusView() ];

@@ -12,9 +12,11 @@
 After every configuration change (including changes to resources, layouts, the manifest, or project configuration), rebuild the watch face and load it into the vivoactive 6 simulator. Run these PowerShell commands from the repository root:
 
 ```powershell
-& "C:\Users\Thoma\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.1-2026-12-07-7ab200325\bin\monkeyc.bat" -f .\monkey.jungle -d vivoactive6 -o .\bin\garminwatchface.prg -y .\developer_key
+& "C:\Users\Thoma\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.1-2026-12-07-7ab200325\bin\monkeyc.bat" -f .\monkey.jungle -d vivoactive6_sim -o .\bin\garminwatchface.prg -y .\developer_key -w
 & "C:\Users\Thoma\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.1-2026-12-07-7ab200325\bin\monkeydo.bat" .\bin\garminwatchface.prg vivoactive6
 ```
+
+The first command builds for the simulator product (`vivoactive6_sim`), the same build the VS Code Monkey C extension uses. `-w` shows compiler warnings. Do not use this build for the watch: build the device product `vivoactive6` for deployment, as described in `docs/development/deploy_to_watch.md`.
 
 The `monkeydo.bat` command launches the rebuilt app in the running simulator and remains active while the app is running. If the installed SDK directory changes, use the matching SDK's `bin` directory.
 

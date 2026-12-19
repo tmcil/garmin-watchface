@@ -8,8 +8,11 @@ module CardSlots {
     const SLOT_COUNT = 8;
     const ANGLE_STEP_DEGREES = 45.0;
 
-    // Distance from the watch centre to a card's centre, as a percentage of the radius.
-    const DISTANCE_PERCENT = 42;
+    // Distance from the watch centre to a card's centre, as a percentage of the radius. This is
+    // the default; the phone setting "cardDistancePercent" overrides it.
+    const DEFAULT_DISTANCE_PERCENT = 50;
+    const MIN_DISTANCE_PERCENT = 20;
+    const MAX_DISTANCE_PERCENT = 70;
 
     function isValid(slot as Number) as Boolean {
         return slot >= 0 && slot < SLOT_COUNT;
@@ -23,11 +26,16 @@ module CardSlots {
     // Centre point, in screen pixels, of a card in the given slot. Rounded, not truncated,
     // so opposite slots are symmetric about the centre.
     function centreFor(slot as Number, cx as Number, cy as Number, radius as Number) as Array<Number> {
-        var distance = radius * DISTANCE_PERCENT / 100.0;
+        return centreAt(slot, cx, cy, radius, DEFAULT_DISTANCE_PERCENT);
+    }
+
+    // As centreFor, with the card's distance from the centre given as a percentage of the radius.
+    function centreAt(slot as Number, cx as Number, cy as Number, radius as Number, distancePercent as Number) as Array<Number> {
+        var distance = radius * distancePercent / 100.0;
         var angle = angleFor(slot);
         return [
-            cx + Math.round(Math.cos(angle) * distance),
-            cy + Math.round(Math.sin(angle) * distance)
+            cx + Math.round(Math.cos(angle) * distance).toNumber(),
+            cy + Math.round(Math.sin(angle) * distance).toNumber()
         ];
     }
 }

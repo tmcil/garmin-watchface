@@ -47,6 +47,14 @@ function testDiagonalSlotIsAtOneThirtyOClock(logger as Logger) as Boolean {
 }
 
 (:test)
+function testDistanceSettingMovesCardsOutward(logger as Logger) as Boolean {
+    var near = CardSlots.centreAt(2, 100, 100, 100, 40);
+    var far = CardSlots.centreAt(2, 100, 100, 100, 60);
+    logger.debug("slot 2 at 40%: " + near[0] + ", at 60%: " + far[0]);
+    return near[0] == 140 && far[0] == 160;
+}
+
+(:test)
 function testOppositeSlotsAreSymmetric(logger as Logger) as Boolean {
     var a = CardSlots.centreFor(1, 100, 100, 100);
     var b = CardSlots.centreFor(5, 100, 100, 100);
@@ -84,23 +92,6 @@ function testClearSlotRemovesCard(logger as Logger) as Boolean {
 }
 
 (:test)
-function testEllipsiseKeepsShortText(logger as Logger) as Boolean {
-    return InfoCard.ellipsise("Sat 19", 10).equals("Sat 19");
-}
-
-(:test)
-function testEllipsiseShortensLongText(logger as Logger) as Boolean {
-    var shortened = InfoCard.ellipsise("Saturday 19", 8);
-    logger.debug("shortened: " + shortened);
-    return shortened.equals("Satur...");
-}
-
-(:test)
-function testEllipsiseWithNoRoomIsEmpty(logger as Logger) as Boolean {
-    return InfoCard.ellipsise("Saturday 19", 0).equals("");
-}
-
-(:test)
 function testDateUsesLocalisedWeekday(logger as Logger) as Boolean {
     return DateInfoCard.formatDate("Sat", 19).equals("Sat 19");
 }
@@ -111,4 +102,81 @@ function testDateFallsBackToNumericWeekday(logger as Logger) as Boolean {
     var text = DateInfoCard.formatDate(7, 19);
     logger.debug("numeric weekday text: " + text);
     return text.equals("Sat 19");
+}
+
+(:test)
+function testStepsShowsCountInThousands(logger as Logger) as Boolean {
+    return StepsInfoCard.formatSteps(8432).equals("8.4K");
+}
+
+(:test)
+function testStepsShowsExactCountBelowThousand(logger as Logger) as Boolean {
+    return StepsInfoCard.formatSteps(999).equals("999") && StepsInfoCard.formatSteps(0).equals("0");
+}
+
+function testStepsShowsThousandsWithOneDecimal(logger as Logger) as Boolean {
+    return StepsInfoCard.formatSteps(1000).equals("1K")
+        && StepsInfoCard.formatSteps(1234).equals("1.2K")
+        && StepsInfoCard.formatSteps(1250).equals("1.3K")
+        && StepsInfoCard.formatSteps(10349).equals("10.3K")
+        && StepsInfoCard.formatSteps(8500).equals("8.5K");
+}
+
+function testStepsShowsPlaceholderWhenUnknown(logger as Logger) as Boolean {
+    return StepsInfoCard.formatSteps(null).equals("--");
+}
+
+(:test)
+function testBatteryIconIsAlertWhenLow(logger as Logger) as Boolean {
+    return BatteryInfoCard.iconIdFor(9.4) == Rez.Drawables.BatteryAlertIcon
+        && BatteryInfoCard.iconIdFor(null) == Rez.Drawables.BatteryAlertIcon;
+}
+
+(:test)
+function testBatteryIconStepsUpWithCharge(logger as Logger) as Boolean {
+    return BatteryInfoCard.iconIdFor(10) == Rez.Drawables.Battery1Icon
+        && BatteryInfoCard.iconIdFor(45) == Rez.Drawables.Battery3Icon
+        && BatteryInfoCard.iconIdFor(79.6) == Rez.Drawables.Battery5Icon
+        && BatteryInfoCard.iconIdFor(95) == Rez.Drawables.BatteryFullIcon;
+}
+
+(:test)
+function testSmallScaleIsEightyPercent(logger as Logger) as Boolean {
+    return CardFactory.scalePercentFor(CardFactory.SCALE_SMALL) == 80;
+}
+
+(:test)
+function testLargeScaleIsOneHundredTwentyPercent(logger as Logger) as Boolean {
+    return CardFactory.scalePercentFor(CardFactory.SCALE_LARGE) == 120;
+}
+
+(:test)
+function testNoneComponentCreatesNoCard(logger as Logger) as Boolean {
+    return CardFactory.create(CardFactory.COMPONENT_NONE, 2, CardFactory.SCALE_MEDIUM) == null;
+}
+
+(:test)
+function testUnknownComponentCreatesNoCard(logger as Logger) as Boolean {
+    return CardFactory.create(9, 2, CardFactory.SCALE_MEDIUM) == null;
+}
+
+(:test)
+function testComponentCreatesMatchingCard(logger as Logger) as Boolean {
+    var date = CardFactory.create(CardFactory.COMPONENT_DATE, 2, CardFactory.SCALE_MEDIUM);
+    var steps = CardFactory.create(CardFactory.COMPONENT_STEPS, 2, CardFactory.SCALE_MEDIUM);
+    var battery = CardFactory.create(CardFactory.COMPONENT_BATTERY, 2, CardFactory.SCALE_MEDIUM);
+    return date instanceof DateInfoCard && steps instanceof StepsInfoCard && battery instanceof BatteryInfoCard;
+}
+
+(:test)
+function testCardHasBackgroundByDefault(logger as Logger) as Boolean {
+    var card = new DateInfoCard(2);
+    return card.hasBackground();
+}
+
+(:test)
+function testBackgroundCanBeTurnedOff(logger as Logger) as Boolean {
+    var card = new DateInfoCard(2);
+    card.setBackground(false);
+    return !card.hasBackground();
 }

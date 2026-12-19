@@ -1,3 +1,11 @@
 <drawables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
+    <bitmap id="BarefootIcon" filename="barefoot.svg" dithering="none" packingFormat="png" />
+    <bitmap id="BatteryAlertIcon" filename="battery_android_alert.svg" dithering="none" packingFormat="png" />
+    <bitmap id="Battery1Icon" filename="battery_android_1.svg" dithering="none" packingFormat="png" />
+    <bitmap id="Battery2Icon" filename="battery_android_2.svg" dithering="none" packingFormat="png" />
+    <bitmap id="Battery3Icon" filename="battery_android_3.svg" dithering="none" packingFormat="png" />
+    <bitmap id="Battery4Icon" filename="battery_android_4.svg" dithering="none" packingFormat="png" />
+    <bitmap id="Battery5Icon" filename="battery_android_5.svg" dithering="none" packingFormat="png" />
+    <bitmap id="BatteryFullIcon" filename="battery_android_full.svg" dithering="none" packingFormat="png" />
 </drawables>

@@ -7,7 +7,10 @@ drive letter.
 
 ## Before running
 
-1. Build the release file with the command in `AGENTS.md`, so `bin\garminwatchface.prg` is current.
+1. Build the device file, so `bin\garminwatchface.prg` is current. Use the device product, not the simulator product:
+   ```powershell
+   & "C:\Users\Thoma\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.1-2026-12-07-7ab200325\bin\monkeyc.bat" -f .\monkey.jungle -d vivoactive6 -o .\bin\garminwatchface.prg -y .\developer_key
+   ```
 2. Confirm the watch is connected by USB and unlocked. The script reports if it cannot find it.
 
 ## Running

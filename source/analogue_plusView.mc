@@ -12,13 +12,8 @@ class analogue_plusView extends WatchUi.WatchFace {
     // Inner edge of the four cardinal markers (12, 3, 6, 9), as a percentage of the radius.
     const CARDINAL_TICK_INNER_PERCENT = 79;
 
-    private var _cards;
-
     function initialize() {
         WatchFace.initialize();
-        _cards = new InfoCardLayout();
-        // The date card sits at 3 o'clock (slot 2).
-        _cards.setCard(new DateInfoCard(2));
     }
 
     // The face is drawn directly in onUpdate, so no layout is needed.
@@ -40,7 +35,8 @@ class analogue_plusView extends WatchUi.WatchFace {
         dc.clear();
 
         drawTicks(dc, cx, cy, radius);
-        _cards.drawAll(dc, cx, cy, radius);
+        // Rebuilt each update so that changes made on the phone take effect straight away.
+        CardFactory.buildLayout().drawAll(dc, cx, cy, radius);
         drawHands(dc, cx, cy, radius);
     }
 
