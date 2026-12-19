@@ -2,6 +2,12 @@
     <setting propertyKey="@Properties.cardDistancePercent" title="@Strings.DistanceTitle">
         <settingConfig type="numeric" min="20" max="70"/>
     </setting>
+    <setting propertyKey="@Properties.smartTicks" title="@Strings.SmartTicksTitle">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.OnLabel</listEntry>
+            <listEntry value="0">@Strings.OffLabel</listEntry>
+        </settingConfig>
+    </setting>
     <group id="colours" title="@Strings.ColoursTitle">
         <setting propertyKey="@Properties.colour" title="@Strings.ColourTitle">
             <settingConfig type="list">
