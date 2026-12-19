@@ -12,7 +12,7 @@ Private class member variables are camel cased with the first character being an
 
 Public class member variables are camel cased with the first letter lower case.
 
-Module variables should be camel cased with a lower cased first letter
+## Module variables should be camel cased with a lower cased first letter
 
 Enums must have a common prefix, e.g. COLOR_RED, COLOR_BLUE.
 

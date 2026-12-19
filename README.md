@@ -2,7 +2,7 @@
 
 A minimal Connect IQ watch face for the Garmin vivoactive 6. It displays the
 current time and date and does not request activity, location, network, or
-other external data.
+other external data
 
 ## Project layout
 

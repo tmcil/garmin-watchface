@@ -4,11 +4,11 @@ Monkey Types is the gradual type system for the Monkey C language. The type syst
 
 Monkey Types has the following goals:
 
-- **Compatibility** ? Breaking changes to the Monkey C language would require rework to thousands of Connect IQ apps. Monkey Types extends the Monkey C grammar but avoids breaking changes. Monkey Types is also designed to not rely on additional run time information. Because of this, you can use Monkey Types for apps that run on all Connect IQ compatible devices.
+- **Compatibility** — Breaking changes to the Monkey C language would require rework to thousands of Connect IQ apps. Monkey Types extends the Monkey C grammar but avoids breaking changes. Monkey Types is also designed to not rely on additional run time information. Because of this, you can use Monkey Types for apps that run on all Connect IQ compatible devices.
 
-- **Ease of Use** ? The philosophy of Monkey C is to be the language you didn't know you already knew. We want the experience of writing Monkey C to be like deja-vu. Likewise, Monkey Types borrows heavily from Kotlin, Swift, and Typescript in its design.
+- **Ease of Use** — The philosophy of Monkey C is to be the language you didn't know you already knew. We want the experience of writing Monkey C to be like deja-vu. Likewise, Monkey Types borrows heavily from Kotlin, Swift, and Typescript in its design.
 
-- **Flexibility** ? Monkey Types is a gradual type system. You can leave the type scaffolding off if you choose, or you can strictly type your app.
+- **Flexibility** — Monkey Types is a gradual type system. You can leave the type scaffolding off if you choose, or you can strictly type your app.
 
 The Connect IQ type checker is disabled by default and is enabled with the -l compiler option. There are four levels of type checking:
 
@@ -384,7 +384,7 @@ Monkey Types treats Null as its own unique type. More importantly, Monkey Types 
 function doWork() as Number or Null
 ```
 
-The ? can be used with single type declarations to make it a null accepting poly type.
+The — can be used with single type declarations to make it a null accepting poly type.
 
 ```monkeyc
 function doWork() as Number?
@@ -403,7 +403,7 @@ var b as B;
 a = b; // Is this assigment allowed?
 ```
 
-You can use the following table
+## You can use the following table
 
 `A↓ B→` `Any` `Concrete` `Poly` `Interface` `Container` `Dictionary` `Enum` `Callback` `Null`
 `Any` `True` `True` `True` `True` `True` `True` `True` `True` `True`
@@ -417,11 +417,11 @@ You can use the following table
 `Null` `Maybe` `False` `Maybe if one of the poly types in B matches A, False otherwise` `False` `False` `False` `False` `False` `True`
 The type checker can run at three different levels based on your level of comfort with ambiguity.
 
-Silent - Type match failures are marked as errors, but ambiguity is ignored
+## Silent - Type match failures are marked as errors, but ambiguity is ignored
 
 Warning - Type match failures are marked as errors, and ambiguity is marked as a warning
 
-Error - Type match failures and ambiguity are marked as errors
+## Error - Type match failures and ambiguity are marked as errors
 
 Compiling a code base with ambiguity muted can find obvious type errors, while compiling code when erroring on ambiguity requires adding type scaffolding throughout the code. Monkey Types is designed to allow you to build towards aggressive typing if you choose to, while still adding value if you don't.
 

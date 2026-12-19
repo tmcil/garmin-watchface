@@ -10,25 +10,25 @@ Functions can exist in a class or module, or appear in the global module.
 
 The basic types supported by Monkey C are:
 
-- **Integers** ? 32-bit signed integers
+- **Integers** — 32-bit signed integers
 
-- **Floats** ? 32-bit floating point numbers
+- **Floats** — 32-bit floating point numbers
 
-Longs – 64-bit signed integers
+## Longs - 64-bit signed integers
 
-Doubles – 64-bit floating point numbers
+## Doubles - 64-bit floating point numbers
 
-- **Booleans** ? true and false
+- **Booleans** — true and false
 
-- **Chars** ? Unicode characters
+- **Chars** — Unicode characters
 
-- **Strings** ? strings of characters
+- **Strings** — strings of characters
 
-Objects – Instantiated objects (defined with the class keyword)
+Objects - Instantiated objects (defined with the class keyword)
 
-- **Arrays** ? Allocated with the syntax new [X] where 'X' is an expression computing the size of the array
+- **Arrays** — Allocated with the syntax new [X] where 'X' is an expression computing the size of the array
 
-- **Dictionaries** ? Associative arrays, allocated with the syntax {}
+- **Dictionaries** — Associative arrays, allocated with the syntax {}
 
 ## Keywords
 
@@ -112,9 +112,11 @@ Constants are named, immutable values declared with the const keyword. These are
 
 Constants support the same types as listed for variables. It is important to note that with data structures like arrays, const functions similar to Java's final keyword. For example, a const array prevents the array from being replaced by a new instance, but the elements of the array may be modified.
 
+```monkeyc
 const PI = 3.14;
 const EAT_BANANAS = true;
 const BANANA_YELLOW = "#FFE135";
+```
 
 ## Enumerations
 
@@ -197,16 +199,16 @@ if ( a == true ) {
 }
 
 // Monkey C also supports the ternary operator
-var result = a ? 1 : 2;
+var result = a — 1 : 2;
 ```
 
 The expression inside the if statement is required to be an expression; assignments are not allowed. Things that will evaluate to true are:
 
 true
 
-A non-zero integer
+## A non-zero integer
 
-A non-null object
+## A non-null object
 
 ## Switch Statements
 

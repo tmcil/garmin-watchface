@@ -23,11 +23,11 @@ You can use the throw keyword to throw an exception.
 
 If you are creating your own exception, follow these rules:
 
-Extend Toybox.Lang.Exception
+## Extend Toybox.Lang.Exception
 
-Initialize the superclass in the initializer
+## Initialize the superclass in the initializer
 
-Assign a string message to the mMessage member variable
+## Assign a string message to the mMessage member variable
 
 For example, an app specific exception can be defined as follows:
 
@@ -104,7 +104,7 @@ An attempt was made to access a variable or method that does not exist in the sp
 
 ### Too Many Arguments
 
-Too many arguments used by a method, which are currently limited to 10 arguments
+## Too many arguments used by a method, which are currently limited to 10 arguments
 
 ### Too Many Timers
 
