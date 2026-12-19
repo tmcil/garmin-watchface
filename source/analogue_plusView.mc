@@ -31,18 +31,21 @@ class analogue_plusView extends WatchUi.WatchFace {
         // The dial fills the screen: the radius of the visible circle is the reference unit.
         var radius = (width < height ? width : height) / 2;
 
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        // Read each update so that changes made on the phone take effect straight away.
+        var colours = ColourScheme.fromSettings();
+        // clear() fills with the background colour (the second argument), so the face takes the
+        // background alpha.
+        dc.setColor(colours.getBackground(), colours.getBackground());
         dc.clear();
 
-        drawTicks(dc, cx, cy, radius);
-        // Rebuilt each update so that changes made on the phone take effect straight away.
-        CardFactory.buildLayout().drawAll(dc, cx, cy, radius);
-        drawHands(dc, cx, cy, radius);
+        drawTicks(dc, cx, cy, radius, colours);
+        CardFactory.buildLayout(colours).drawAll(dc, cx, cy, radius);
+        drawHands(dc, cx, cy, radius, colours);
     }
 
     // Twelve markers: the four cardinal ones are longer and thicker.
-    private function drawTicks(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
-        dc.setColor(0x5A5A5A, Graphics.COLOR_BLACK);
+    private function drawTicks(dc as Dc, cx as Number, cy as Number, radius as Number, colours as ColourScheme) as Void {
+        dc.setColor(colours.getSecondary(), Graphics.COLOR_BLACK);
         for (var hour = 0; hour < 12; hour++) {
             var cardinal = (hour % 3) == 0;
             var inner = cardinal ? (radius * CARDINAL_TICK_INNER_PERCENT) / 100 : (radius * 87) / 100;
@@ -57,36 +60,36 @@ class analogue_plusView extends WatchUi.WatchFace {
         }
     }
 
-    private function drawHands(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+    private function drawHands(dc as Dc, cx as Number, cy as Number, radius as Number, colours as ColourScheme) as Void {
         var clockTime = System.getClockTime();
         var minuteFrac = (clockTime.min + clockTime.sec / 60.0) / 60.0;
         var hourFrac = ((clockTime.hour % 12) + minuteFrac) / 12.0;
 
         // Each hand is drawn with a background-coloured outline first, so that
         // where hands overlap, the one on top stays distinct from the one below.
-        var outlineColour = 0x000000;
+        var outlineColour = colours.getBackground();
 
         // Hour hand: short and thick.
         var hourEnd = handEnd(cx, cy, (radius * 40) / 100, hourFrac);
-        drawOutlinedLine(dc, cx, cy, hourEnd, 4, 0xF2EEEE, outlineColour);
+        drawOutlinedLine(dc, cx, cy, hourEnd, 4, colours.getPrimary(), outlineColour);
 
         // Minute hand: long and thinner.
         // The minute tip reaches the inner edge of the cardinal markers.
         var minuteEnd = handEnd(cx, cy, (radius * CARDINAL_TICK_INNER_PERCENT) / 100, minuteFrac);
-        drawOutlinedLine(dc, cx, cy, minuteEnd, 3, 0xF2EEEE, outlineColour);
+        drawOutlinedLine(dc, cx, cy, minuteEnd, 3, colours.getPrimary(), outlineColour);
 
         // Second hand: a thin straight line in the tick colour that extends past the centre.
         var secondFrac = clockTime.sec / 60.0;
         var secondTip = handEnd(cx, cy, (radius * 85) / 100, secondFrac);
         var secondTail = handEnd(cx, cy, -(radius * 14) / 100, secondFrac);
-        dc.setColor(0x5A5A5A, Graphics.COLOR_BLACK);
+        dc.setColor(colours.getSecondary(), Graphics.COLOR_BLACK);
         dc.setPenWidth(2);
         dc.drawLine(secondTail[0], secondTail[1], secondTip[0], secondTip[1]);
 
         // Centre hub with its own outline.
         dc.setColor(outlineColour, Graphics.COLOR_BLACK);
         dc.fillCircle(cx, cy, 8);
-        dc.setColor(0xF2EEEE, Graphics.COLOR_BLACK);
+        dc.setColor(colours.getPrimary(), Graphics.COLOR_BLACK);
         dc.fillCircle(cx, cy, 5);
     }
 

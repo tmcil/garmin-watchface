@@ -37,13 +37,10 @@ class InfoCard {
     const BUILT_IN_FONTS = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
     // Text may use this much of the card height.
     const TEXT_HEIGHT_PERCENT = 90;
-    const BACKGROUND_COLOUR = 0x2E302E;
-    // The face background. A card without its own background is filled with this colour, so it
-    // blends into the face.
-    const FACE_BACKGROUND_COLOUR = 0x000000;
-    const TEXT_COLOUR = 0xE6E6E6;
-
     private var _slot as Number;
+    // Colours from the colour settings. A card without its own background is filled with the
+    // face background, so it blends into the face.
+    private var _colours as ColourScheme = ColourScheme.defaults();
     // Card size as a percentage of the default size.
     private var _scalePercent as Number = 100;
     // Whether the card has its own background. When false it blends into the face.
@@ -64,6 +61,10 @@ class InfoCard {
 
     function setBackground(show as Boolean) as Void {
         _hasBackground = show;
+    }
+
+    function setColours(colours as ColourScheme) as Void {
+        _colours = colours;
     }
 
     function hasBackground() as Boolean {
@@ -101,7 +102,8 @@ class InfoCard {
         var scale = size.toFloat() / bitmapWidth.toFloat();
         var transform = new Graphics.AffineTransform();
         transform.scale(scale, scale);
-        dc.drawBitmap2(x, y, bitmap, {:transform => transform});
+        // The icons are grayscale, so the primary colour tints them.
+        dc.drawBitmap2(x, y, bitmap, {:transform => transform, :tintColor => _colours.getPrimary()});
     }
 
     function draw(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
@@ -130,11 +132,11 @@ class InfoCard {
         }
         var left = centre[0] - contentWidth / 2;
 
-        var fill = _hasBackground ? BACKGROUND_COLOUR : FACE_BACKGROUND_COLOUR;
+        var fill = _hasBackground ? _colours.getSecondary() : _colours.getBackground();
         dc.setColor(fill, Graphics.COLOR_BLACK);
         dc.fillRoundedRectangle(centre[0] - width / 2, centre[1] - capsuleHeight / 2, width, capsuleHeight, capsuleHeight / 2);
 
-        dc.setColor(TEXT_COLOUR, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(_colours.getPrimary(), Graphics.COLOR_TRANSPARENT);
         dc.drawText(left, centre[1], font, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
         if (showIcon) {
             drawIcon(dc, left + textWidth + gap, centre[1] - iconSize / 2, iconSize);

@@ -2,6 +2,33 @@
     <setting propertyKey="@Properties.cardDistancePercent" title="@Strings.DistanceTitle">
         <settingConfig type="numeric" min="20" max="70"/>
     </setting>
+    <group id="colours" title="@Strings.ColoursTitle">
+        <setting propertyKey="@Properties.colour" title="@Strings.ColourTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.ColourWhite</listEntry>
+                <listEntry value="1">@Strings.ColourAmber</listEntry>
+                <listEntry value="2">@Strings.ColourCyan</listEntry>
+                <listEntry value="3">@Strings.ColourGreen</listEntry>
+                <listEntry value="4">@Strings.ColourRed</listEntry>
+                <listEntry value="5">@Strings.ColourMagenta</listEntry>
+                <listEntry value="6">@Strings.ColourYellow</listEntry>
+                <listEntry value="7">@Strings.ColourOrange</listEntry>
+                <listEntry value="8">@Strings.ColourBlue</listEntry>
+                <listEntry value="9">@Strings.ColourViolet</listEntry>
+                <listEntry value="10">@Strings.ColourPink</listEntry>
+                <listEntry value="11">@Strings.ColourTeal</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.primaryAlpha" title="@Strings.PrimaryAlphaTitle">
+            <settingConfig type="numeric" min="0" max="100"/>
+        </setting>
+        <setting propertyKey="@Properties.secondaryAlpha" title="@Strings.SecondaryAlphaTitle">
+            <settingConfig type="numeric" min="0" max="100"/>
+        </setting>
+        <setting propertyKey="@Properties.backgroundAlpha" title="@Strings.BackgroundAlphaTitle">
+            <settingConfig type="numeric" min="0" max="100"/>
+        </setting>
+    </group>
     <group id="slot0" title="@Strings.Slot0Title">
         <setting propertyKey="@Properties.slot0Component" title="@Strings.ComponentTitle">
             <settingConfig type="list">

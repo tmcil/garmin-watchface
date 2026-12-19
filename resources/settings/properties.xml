@@ -2,6 +2,16 @@
     <!-- Distance of the cards from the centre, as a percentage of the dial radius. -->
     <property id="cardDistancePercent" type="number">50</property>
 
+    <!-- Colour scheme. colour: 0 = white, 1 = amber, 2 = cyan, 3 = green, 4 = red, 5 = magenta,
+         6 = yellow, 7 = orange, 8 = blue, 9 = violet, 10 = pink, 11 = teal.
+         Alphas are percentages of that colour, drawn over black.
+         primary = hands, centre dot, card text; secondary = ticks, second hand, card backgrounds;
+         background = the face. -->
+    <property id="colour" type="number">0</property>
+    <property id="primaryAlpha" type="number">95</property>
+    <property id="secondaryAlpha" type="number">35</property>
+    <property id="backgroundAlpha" type="number">0</property>
+
     <!-- Component per slot: 0 = none, 1 = day and date, 2 = steps, 3 = battery. -->
     <property id="slot0Component" type="number">0</property>
     <property id="slot1Component" type="number">0</property>

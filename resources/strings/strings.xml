@@ -12,6 +12,24 @@
 
     <string id="DistanceTitle">Distance from centre (%)</string>
 
+    <string id="ColoursTitle">Colours</string>
+    <string id="ColourTitle">Colour</string>
+    <string id="PrimaryAlphaTitle">Primary alpha (%)</string>
+    <string id="SecondaryAlphaTitle">Secondary alpha (%)</string>
+    <string id="BackgroundAlphaTitle">Background alpha (%)</string>
+    <string id="ColourWhite">White</string>
+    <string id="ColourAmber">Amber</string>
+    <string id="ColourCyan">Cyan</string>
+    <string id="ColourGreen">Green</string>
+    <string id="ColourRed">Red</string>
+    <string id="ColourMagenta">Magenta</string>
+    <string id="ColourYellow">Yellow</string>
+    <string id="ColourOrange">Orange</string>
+    <string id="ColourBlue">Blue</string>
+    <string id="ColourViolet">Violet</string>
+    <string id="ColourPink">Pink</string>
+    <string id="ColourTeal">Teal</string>
+
     <string id="ComponentTitle">Card</string>
     <string id="ScaleTitle">Size</string>
     <string id="BackgroundTitle">Background</string>

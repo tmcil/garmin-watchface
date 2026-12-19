@@ -42,7 +42,7 @@ module CardFactory {
     }
 
     // Reads every slot's settings and returns a layout holding the cards that are set.
-    function buildLayout() as InfoCardLayout {
+    function buildLayout(colours as ColourScheme) as InfoCardLayout {
         var layout = new InfoCardLayout();
         var distance = readNumber("cardDistancePercent", CardSlots.DEFAULT_DISTANCE_PERCENT);
         if (distance < CardSlots.MIN_DISTANCE_PERCENT) {
@@ -58,6 +58,7 @@ module CardFactory {
             if (card != null) {
                 card.setDistance(distance);
                 card.setBackground(readNumber("slot" + slot + "Background", 1) != 0);
+                card.setColours(colours);
                 layout.setCard(card);
             }
         }

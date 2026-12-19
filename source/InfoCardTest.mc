@@ -180,3 +180,23 @@ function testBackgroundCanBeTurnedOff(logger as Logger) as Boolean {
     card.setBackground(false);
     return !card.hasBackground();
 }
+
+(:test)
+function testBlendScalesEachChannel(logger as Logger) as Boolean {
+    return ColourScheme.blend(0xFFFFFF, 50) == 0x7F7F7F
+        && ColourScheme.blend(0xFFB000, 100) == 0xFFB000
+        && ColourScheme.blend(0xFFFFFF, 0) == 0x000000;
+}
+
+(:test)
+function testUnknownColourIndexUsesWhite(logger as Logger) as Boolean {
+    return ColourScheme.baseColour(99) == 0xFFFFFF && ColourScheme.baseColour(-1) == 0xFFFFFF
+        && ColourScheme.baseColour(11) == 0x00C9A7;
+}
+
+(:test)
+function testColourDefaultsMatchFirstVersion(logger as Logger) as Boolean {
+    var scheme = ColourScheme.defaults();
+    logger.debug("defaults: " + scheme.getPrimary() + " " + scheme.getSecondary() + " " + scheme.getBackground());
+    return scheme.getPrimary() == 0xF2F2F2 && scheme.getSecondary() == 0x595959 && scheme.getBackground() == 0x000000;
+}
