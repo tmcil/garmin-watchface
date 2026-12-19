@@ -28,6 +28,14 @@ class analogue_plusView extends WatchUi.WatchFace {
     }
 
     function onUpdate(dc as Dc) as Void {
+        // The dial is drawn as a circle, so any other screen shows a message instead of a clipped dial.
+        if (System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_ROUND) {
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+            dc.clear();
+            dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2, Graphics.FONT_XTINY, "Round screens only",
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            return;
+        }
         var width = dc.getWidth();
         var height = dc.getHeight();
         var cx = width / 2;

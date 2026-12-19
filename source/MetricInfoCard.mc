@@ -55,20 +55,20 @@ class MetricInfoCard extends InfoCard {
             return "--";
         }
         if (_metric == CardFactory.COMPONENT_ACTIVE_MINUTES) {
-            var minutes = info.activeMinutesDay;
+            var minutes = (info has :activeMinutesDay) ? info.activeMinutesDay : null;
             return minutes == null ? "--" : MetricInfoCard.formatCount(minutes.total);
         }
         if (_metric == CardFactory.COMPONENT_STRESS) {
-            return MetricInfoCard.formatCount(info.stressScore);
+            return (info has :stressScore) ? MetricInfoCard.formatCount(info.stressScore) : "--";
         }
         if (_metric == CardFactory.COMPONENT_RESPIRATION) {
-            return MetricInfoCard.formatCount(info.respirationRate);
+            return (info has :respirationRate) ? MetricInfoCard.formatCount(info.respirationRate) : "--";
         }
         if (_metric == CardFactory.COMPONENT_TIME_TO_RECOVERY) {
-            return MetricInfoCard.formatHours(info.timeToRecovery);
+            return (info has :timeToRecovery) ? MetricInfoCard.formatHours(info.timeToRecovery) : "--";
         }
         if (_metric == CardFactory.COMPONENT_HEART_RATE) {
-            var heartRate = MetricInfoCard.latestHistory(SensorHistory.getHeartRateHistory({:period => 3600, :order => SensorHistory.ORDER_NEWEST_FIRST}));
+            var heartRate = MetricInfoCard.latestHeartRate();
             _alert = heartRate != null && (heartRate > HEART_RATE_HIGH || heartRate < HEART_RATE_LOW);
             return MetricInfoCard.formatCount(heartRate);
         }
@@ -81,7 +81,7 @@ class MetricInfoCard extends InfoCard {
             return "--";
         }
         if (_metric == CardFactory.COMPONENT_SPO2) {
-            return MetricInfoCard.formatPercent(MetricInfoCard.latestHistory(SensorHistory.getOxygenSaturationHistory({:period => 3600, :order => SensorHistory.ORDER_NEWEST_FIRST})));
+            return MetricInfoCard.formatPercent(MetricInfoCard.latestSpo2());
         }
         return "--";
     }
@@ -103,19 +103,21 @@ class MetricInfoCard extends InfoCard {
     // The metric as a number for threshold filters, or null when it is unknown.
     function numericValue() {
         if (_metric == CardFactory.COMPONENT_HEART_RATE) {
-            return MetricInfoCard.latestHistory(SensorHistory.getHeartRateHistory({:period => 3600, :order => SensorHistory.ORDER_NEWEST_FIRST}));
+            return MetricInfoCard.latestHeartRate();
         }
         if (_metric == CardFactory.COMPONENT_BODY_BATTERY) {
             return MetricInfoCard.latestBodyBattery();
         }
         if (_metric == CardFactory.COMPONENT_SPO2) {
-            return MetricInfoCard.latestHistory(SensorHistory.getOxygenSaturationHistory({:period => 3600, :order => SensorHistory.ORDER_NEWEST_FIRST}));
+            return MetricInfoCard.latestSpo2();
         }
         if (_metric == CardFactory.COMPONENT_STRESS) {
-            return ActivityMonitor.getInfo().stressScore;
+            var stressInfo = ActivityMonitor.getInfo();
+            return (stressInfo has :stressScore) ? stressInfo.stressScore : null;
         }
         if (_metric == CardFactory.COMPONENT_RESPIRATION) {
-            return ActivityMonitor.getInfo().respirationRate;
+            var respirationInfo = ActivityMonitor.getInfo();
+            return (respirationInfo has :respirationRate) ? respirationInfo.respirationRate : null;
         }
         return null;
     }
@@ -168,8 +170,29 @@ class MetricInfoCard extends InfoCard {
 
     // The most recent body battery sample, or null when the device does not record it.
     static function latestBodyBattery() {
+        if (!(SensorHistory has :getBodyBatteryHistory)) {
+            return null;
+        }
         return MetricInfoCard.latestHistory(
             SensorHistory.getBodyBatteryHistory({:period => 3600, :order => SensorHistory.ORDER_NEWEST_FIRST}));
+    }
+
+    // The newest heart rate sample, or null when the device has no heart rate history.
+    static function latestHeartRate() {
+        if (!(SensorHistory has :getHeartRateHistory)) {
+            return null;
+        }
+        return MetricInfoCard.latestHistory(
+            SensorHistory.getHeartRateHistory({:period => 3600, :order => SensorHistory.ORDER_NEWEST_FIRST}));
+    }
+
+    // The newest SpO2 sample, or null when the device has no oxygen saturation history.
+    static function latestSpo2() {
+        if (!(SensorHistory has :getOxygenSaturationHistory)) {
+            return null;
+        }
+        return MetricInfoCard.latestHistory(
+            SensorHistory.getOxygenSaturationHistory({:period => 3600, :order => SensorHistory.ORDER_NEWEST_FIRST}));
     }
 
     // The newest sample of a sensor history iterator, or null when the device has no samples.

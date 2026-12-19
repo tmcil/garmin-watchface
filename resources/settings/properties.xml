@@ -19,11 +19,11 @@
     <property id="slot3Component" type="number">0</property>
     <property id="slot4Component" type="number">3</property>
     <property id="slot5Component" type="number">0</property>
-    <property id="slot6Component" type="number">2</property>
+    <property id="slot6Component" type="number">0</property>
     <property id="slot7Component" type="number">0</property>
 
     <!-- Smart ticks: 1 = the marker nearest the current minute shows its number, 0 = off. -->
-    <property id="smartTicks" type="number">0</property>
+    <property id="smartTicks" type="number">1</property>
     <!-- Second hand: 1 = shown, 0 = hidden. -->
     <property id="secondHand" type="number">1</property>
 
@@ -45,7 +45,7 @@
     <property id="slot1Background" type="number">1</property>
     <property id="slot2Background" type="number">1</property>
     <property id="slot3Background" type="number">1</property>
-    <property id="slot4Background" type="number">1</property>
+    <property id="slot4Background" type="number">0</property>
     <property id="slot5Background" type="number">1</property>
     <property id="slot6Background" type="number">1</property>
     <property id="slot7Background" type="number">1</property>
@@ -60,8 +60,8 @@
     <property id="slot2Threshold" type="number">50</property>
     <property id="slot3Filter" type="number">0</property>
     <property id="slot3Threshold" type="number">50</property>
-    <property id="slot4Filter" type="number">0</property>
-    <property id="slot4Threshold" type="number">50</property>
+    <property id="slot4Filter" type="number">2</property>
+    <property id="slot4Threshold" type="number">30</property>
     <property id="slot5Filter" type="number">0</property>
     <property id="slot5Threshold" type="number">50</property>
     <property id="slot6Filter" type="number">0</property>
