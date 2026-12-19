@@ -13,9 +13,8 @@ class analogue_plusView extends WatchUi.WatchFace {
     const CARDINAL_TICK_INNER_PERCENT = 79;
 
     // Smart ticks: the centre of the number, and its font size, as percentages of the radius.
-    // The size matches the medium card text: 22% card height × 50% text size = 11% of the radius.
+    // The centre of the smart tick number, as a percentage of the radius.
     const SMART_TICK_CENTRE_PERCENT = 88;
-    const SMART_TICK_SIZE_PERCENT = 11;
 
     function initialize() {
         WatchFace.initialize();
@@ -29,6 +28,14 @@ class analogue_plusView extends WatchUi.WatchFace {
     }
 
     function onUpdate(dc as Dc) as Void {
+        // The dial is drawn as a circle, so any other screen shows a message instead of a clipped dial.
+        if (System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_ROUND) {
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+            dc.clear();
+            dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2, Graphics.FONT_XTINY, "Round screens only",
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            return;
+        }
         var width = dc.getWidth();
         var height = dc.getHeight();
         var cx = width / 2;
@@ -83,7 +90,8 @@ class analogue_plusView extends WatchUi.WatchFace {
         var distance = (radius * SMART_TICK_CENTRE_PERCENT) / 100;
         var x = cx + (Math.cos(angle) * distance).toNumber();
         var y = cy + (Math.sin(angle) * distance).toNumber();
-        SmartTicks.drawLabel(dc, x, y, (radius * SMART_TICK_SIZE_PERCENT) / 100, text, colours.getSecondary());
+        var size = SmartTicks.fontSize(radius, CardFactory.readNumber("smartTickSize", CardFactory.SCALE_MEDIUM));
+        SmartTicks.drawLabel(dc, x, y, size, text, colours.getSecondary());
     }
 
     private function drawHands(dc as Dc, cx as Number, cy as Number, radius as Number, colours as ColourScheme) as Void {
@@ -105,12 +113,15 @@ class analogue_plusView extends WatchUi.WatchFace {
         drawOutlinedLine(dc, cx, cy, minuteEnd, 3, colours.getPrimary(), outlineColour);
 
         // Second hand: a thin straight line in the tick colour that extends past the centre.
-        var secondFrac = clockTime.sec / 60.0;
-        var secondTip = handEnd(cx, cy, (radius * 85) / 100, secondFrac);
-        var secondTail = handEnd(cx, cy, -(radius * 14) / 100, secondFrac);
-        dc.setColor(colours.getSecondary(), Graphics.COLOR_BLACK);
-        dc.setPenWidth(2);
-        dc.drawLine(secondTail[0], secondTail[1], secondTip[0], secondTip[1]);
+        // It is optional, set in the watch face settings.
+        if (CardFactory.readNumber("secondHand", 1) != 0) {
+            var secondFrac = clockTime.sec / 60.0;
+            var secondTip = handEnd(cx, cy, (radius * 85) / 100, secondFrac);
+            var secondTail = handEnd(cx, cy, -(radius * 14) / 100, secondFrac);
+            dc.setColor(colours.getSecondary(), Graphics.COLOR_BLACK);
+            dc.setPenWidth(2);
+            dc.drawLine(secondTail[0], secondTail[1], secondTip[0], secondTip[1]);
+        }
 
         // Centre hub with its own outline.
         dc.setColor(outlineColour, Graphics.COLOR_BLACK);

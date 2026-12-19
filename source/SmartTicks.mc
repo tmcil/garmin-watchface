@@ -6,6 +6,16 @@ import Toybox.Lang;
 // For example, 03:34 shows "30" in place of the marker at the 30-minute position.
 module SmartTicks {
 
+    // Medium card text is 11% of the radius: the medium card height (22% of the radius) times
+    // its text size (50% of the card height). Keep this in line with InfoCard.
+    const MEDIUM_TEXT_PERCENT = 11;
+
+    // The font size in pixels for a size setting (0 small, 1 medium, 2 large). It uses the same
+    // scale as the cards, so the number matches their text.
+    function fontSize(radius as Number, scale as Number) as Number {
+        return (radius * MEDIUM_TEXT_PERCENT * CardFactory.scalePercentFor(scale)) / 10000;
+    }
+
     // The dial marker index (0 to 11) for the minute, counted in five-minute steps.
     function markerIndex(minute as Number) as Number {
         return minute / 5;

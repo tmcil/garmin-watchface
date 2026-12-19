@@ -24,6 +24,13 @@ function testSmartTickLabelAtFiftyAndFiftyFive(logger as Logger) as Boolean {
 }
 
 (:test)
+function testSmartTickSizeMatchesCardScales(logger as Logger) as Boolean {
+    return SmartTicks.fontSize(100, CardFactory.SCALE_MEDIUM) == 11
+        && SmartTicks.fontSize(100, CardFactory.SCALE_SMALL) == 8
+        && SmartTicks.fontSize(100, CardFactory.SCALE_LARGE) == 13;
+}
+
+(:test)
 function testSmartTickLabelAtTopOfHour(logger as Logger) as Boolean {
     return SmartTicks.markerLabel(0).equals("00") && SmartTicks.markerLabel(59).equals("55");
 }
