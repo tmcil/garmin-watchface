@@ -18,6 +18,10 @@ After every configuration change (including changes to resources, layouts, the m
 
 The `monkeydo.bat` command launches the rebuilt app in the running simulator and remains active while the app is running. If the installed SDK directory changes, use the matching SDK's `bin` directory.
 
+## Deploying to the device
+
+When the user asks to deploy, flash or install the watch face on their watch, follow `docs/development/deploy_to_watch.md` and run `scripts/deploy-to-watch.ps1`.
+
 ## Visual verification
 
 After every change, verify the rendered output in the simulator before reporting the work as done:
